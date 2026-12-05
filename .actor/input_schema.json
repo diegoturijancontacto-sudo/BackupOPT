@@ -1,0 +1,79 @@
+{
+  "title": "Instagram a GitHub Pages",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "username": {
+      "title": "Usuario de Instagram",
+      "type": "string",
+      "description": "Cuenta pública a leer, sin @.",
+      "editor": "textfield"
+    },
+    "source": {
+      "title": "Método de lectura",
+      "type": "string",
+      "description": "El scraper oficial de Apify es el más confiable (cuesta ~$2.70 por 1,000 publicaciones). El método directo es gratis pero Instagram suele responder 429.",
+      "default": "scraper",
+      "enum": ["scraper", "direct"],
+      "enumTitles": ["Scraper oficial de Apify (recomendado)", "Directo con proxy (suele fallar)"]
+    },
+    "detailLevel": {
+      "title": "Nivel de detalle del scraper",
+      "type": "string",
+      "description": "basicData es más barato. Si faltan fotos o descripciones, usa detailedData.",
+      "default": "basicData",
+      "enum": ["basicData", "detailedData"],
+      "enumTitles": ["Básico (más barato)", "Detallado"]
+    },
+    "maxPosts": {
+      "title": "Máximo de publicaciones",
+      "type": "integer",
+      "description": "Cuántas de las últimas publicaciones se publican en el sitio (1-50).",
+      "default": 12,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "githubRepo": {
+      "title": "Repositorio de GitHub",
+      "type": "string",
+      "description": "Formato usuario/repositorio. Es el repo de tu sitio en GitHub Pages.",
+      "editor": "textfield"
+    },
+    "githubBranch": {
+      "title": "Rama",
+      "type": "string",
+      "description": "Rama desde la que publica GitHub Pages.",
+      "default": "main",
+      "editor": "textfield"
+    },
+    "githubFolder": {
+      "title": "Carpeta dentro del repo",
+      "type": "string",
+      "description": "Aquí se guardan posts.json y la carpeta img/.",
+      "default": "instagram",
+      "editor": "textfield"
+    },
+    "githubToken": {
+      "title": "Token de GitHub",
+      "type": "string",
+      "description": "Token fine-grained limitado a ese repo, con permiso Contents: Read and write.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "useProxy": {
+      "title": "Usar Apify Proxy",
+      "type": "boolean",
+      "description": "Recomendado: Instagram bloquea la mayoría de IPs de datacenter.",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Configuración del proxy",
+      "type": "object",
+      "description": "Usa el grupo RESIDENTIAL.",
+      "editor": "proxy",
+      "prefill": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] },
+      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] }
+    }
+  },
+  "required": ["username", "githubRepo", "githubToken"]
+}
